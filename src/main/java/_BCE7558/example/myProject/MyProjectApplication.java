@@ -21,12 +21,11 @@ public class MyProjectApplication {
 	@Bean
 	CommandLineRunner run(RestTemplate restTemplate) {
 		return args -> {
-			// --- Step 1: Generate webhook and get accessToken ---
 			String registrationPayload = """
         {
-            "name": "John Doe",
-            "regNo": "REG12347",
-            "email": "john@example.com"
+            "name": "APPALA PRANAV SAI",
+            "regNo": "22BCE7558",
+            "email": "saipranav425@gmail.com"
         }
         """;
 
@@ -44,8 +43,6 @@ public class MyProjectApplication {
 			if (webhookResponse.getStatusCode() == HttpStatus.OK && webhookResponse.getBody() != null) {
 				String webhookUrl = webhookResponse.getBody().get("webhook").asText();
 				String accessToken = webhookResponse.getBody().get("accessToken").asText();
-
-				// --- Step 2: Prepare final SQL query ---
 				String finalQuery = """
             SELECT 
                 e1.EMP_ID,
@@ -70,7 +67,7 @@ public class MyProjectApplication {
             }
             """.formatted(finalQuery.replace("\n", " ").replace("\"", "\\\""));
 
-				// --- Step 3: POST the final query to webhookUrl with Authorization header ---
+
 
 				HttpHeaders submitHeaders = new HttpHeaders();
 				submitHeaders.setContentType(MediaType.APPLICATION_JSON);
